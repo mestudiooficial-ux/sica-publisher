@@ -230,6 +230,8 @@ def formato(p):
 
 
 def coletar():
+    print("desativado em 04/12/2026: substituido pela Pesquisa e Referencias e pelo Radar da concorrencia (rotinas locais da SiCa)")
+    return
     fim = HOJE - dt.timedelta(days=HOJE.weekday() + 1)   # ultimo domingo
     ini = fim - dt.timedelta(days=6)
     base_ini = ini - dt.timedelta(days=60)
@@ -291,6 +293,8 @@ def coletar():
 
 
 def avisar():
+    print("desativado em 04/12/2026: cada rotina local da SiCa manda o proprio aviso")
+    return
     achados = notion("POST", "databases/%s/query" % DB_PESQUISA,
                      {"filter": {"property": "Nome", "title": {"equals": "Pesquisa Instagram — " + HOJE.isoformat()}}})["results"]
     radar = notion("POST", "databases/%s/query" % DB_RADAR,
